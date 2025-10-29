@@ -4,12 +4,48 @@
 
 <web-app>
    <display-name>Fit Life Login App</display-name>
+   
+  <listener>
+    <listener-class>com.vniroshan.AppInitializer</listener-class>
+  </listener>
+   
+  <servlet>
+    <servlet-name>RegisterServlet</servlet-name>
+    <servlet-class>com.vniroshan.RegisterServlet</servlet-class>
+  </servlet>
+  
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>com.vniroshan.LoginServlet</servlet-class>
+  </servlet>
+
   <servlet>
     <servlet-name>HomeServlet</servlet-name>
     <servlet-class>com.vniroshan.HomeServlet</servlet-class>
   </servlet>
+
+  <servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>com.vniroshan.LogoutServlet</servlet-class>
+  </servlet>
+  
+  <servlet-mapping>
+    <servlet-name>RegisterServlet</servlet-name>
+    <url-pattern>/register</url-pattern>
+  </servlet-mapping>
+  
+  <servlet-mapping>
+    <servlet-name>LoginServlet</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
+  
   <servlet-mapping>
     <servlet-name>HomeServlet</servlet-name>
     <url-pattern>/home</url-pattern>
+  </servlet-mapping>
+
+  <servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
   </servlet-mapping>
 </web-app>

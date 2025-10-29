@@ -1,3 +1,8 @@
 com\vniroshan\RegisterServlet.class
-com\vniroshan\HomeServlet.class
+com\vniroshan\LogoutServlet.class
+com\vniroshan\AppInitializer.class
 com\vniroshan\LoginServlet.class
+com\vniroshan\db\Schema.class
+com\vniroshan\model\User.class
+com\vniroshan\db\DB.class
+com\vniroshan\HomeServlet.class
