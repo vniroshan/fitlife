@@ -33,7 +33,7 @@ public class LoginServlet extends HttpServlet {
                 userCookie.setMaxAge(60 * 60); 
                 response.addCookie(userCookie);
 
-                response.sendRedirect("home");
+                response.sendRedirect("home.jsp");
             } else {
                 out.println("<div class='alert alert-danger'>Invalid credentials!</div>");
                 request.getRequestDispatcher("login.jsp").include(request, response);
