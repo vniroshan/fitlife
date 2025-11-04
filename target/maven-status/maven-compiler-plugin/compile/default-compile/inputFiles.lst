@@ -1,6 +1,8 @@
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\LoginServlet.java
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\HomeServlet.java
+d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\model\Workout.java
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\RegisterServlet.java
+d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\WorkoutServlet.java
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\AppInitializer.java
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\LogoutServlet.java
 d:\Coventry\web and ai\fit_life\src\main\java\com\vniroshan\db\Schema.java
