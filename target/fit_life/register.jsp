@@ -35,7 +35,7 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="login.jsp">
+              <a class="nav-link active" href="login.jsp">
                 <i class="bi bi-box-arrow-right"></i> Login
               </a>
             </li>

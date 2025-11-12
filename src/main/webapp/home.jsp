@@ -1,7 +1,21 @@
-<%@ page import="com.vniroshan.model.User" %> <%@ page session="true"
-errorPage="error.jsp" contentType="text/html;charset=UTF-8"
-pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
-(user == null) { response.sendRedirect("login.jsp"); return; } %>
+<%@ page import="com.vniroshan.model.User" %>
+<%@ page import="java.util.List,java.util.Map,com.vniroshan.model.Workout,java.time.*,java.time.temporal.ChronoUnit" %>
+<%@ page session="true" errorPage="error.jsp" contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
+<% 
+User user = (User) session.getAttribute("user"); 
+if (user == null) { 
+    response.sendRedirect("login.jsp"); 
+    return; 
+}
+
+int totalWorkouts = (Integer) request.getAttribute("totalWorkouts");
+int totalCalories = (Integer) request.getAttribute("totalCalories");
+int totalDuration = (Integer) request.getAttribute("totalDuration");
+int weekWorkouts = (Integer) request.getAttribute("weekWorkouts");
+List<Workout> recentWorkouts = (List<Workout>) request.getAttribute("recentWorkouts");
+Map<String, Integer> activityCount = (Map<String, Integer>) request.getAttribute("activityCount");
+Map<String, Integer> weeklyCalories = (Map<String, Integer>) request.getAttribute("weeklyCalories");
+%>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -43,12 +57,12 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link" href="home">
+              <a class="nav-link active" href="home">
                 <i class="bi bi-house-door"></i> Home
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="workouts">
+              <a class="nav-link" href="workouts">
                 <i class="bi bi-activity"></i> Workouts
               </a>
             </li>
@@ -95,7 +109,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               <div class="d-flex justify-content-between align-items-center">
                 <div>
                   <h6 class="text-uppercase mb-1">Total Workouts</h6>
-                  <h2 class="mb-0" id="totalWorkouts">24</h2>
+                  <h2 class="mb-0" id="totalWorkouts"><%= totalWorkouts %></h2>
                 </div>
                 <i class="bi bi-activity fs-1"></i>
               </div>
@@ -108,7 +122,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               <div class="d-flex justify-content-between align-items-center">
                 <div>
                   <h6 class="text-uppercase mb-1">Calories Burned</h6>
-                  <h2 class="mb-0" id="totalCalories">3,450</h2>
+                  <h2 class="mb-0" id="totalCalories"><%= String.format("%,d", totalCalories) %></h2>
                 </div>
                 <i class="bi bi-fire fs-1"></i>
               </div>
@@ -121,7 +135,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               <div class="d-flex justify-content-between align-items-center">
                 <div>
                   <h6 class="text-uppercase mb-1">Total Duration</h6>
-                  <h2 class="mb-0" id="totalDuration">12.5 hrs</h2>
+                  <h2 class="mb-0" id="totalDuration"><%= String.format("%.1f hrs", totalDuration / 60.0) %></h2>
                 </div>
                 <i class="bi bi-clock fs-1"></i>
               </div>
@@ -134,7 +148,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               <div class="d-flex justify-content-between align-items-center">
                 <div>
                   <h6 class="text-uppercase mb-1">This Week</h6>
-                  <h2 class="mb-0" id="weekWorkouts">5</h2>
+                  <h2 class="mb-0" id="weekWorkouts"><%= weekWorkouts %></h2>
                 </div>
                 <i class="bi bi-calendar-week fs-1"></i>
               </div>
@@ -174,57 +188,74 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               class="card-header bg-white d-flex justify-content-between align-items-center"
             >
               <h5 class="mb-0">Recent Workouts</h5>
-              <a href="workouts.jsp" class="btn btn-sm btn-primary"
+              <a href="workouts" class="btn btn-sm btn-primary"
                 >View All</a
               >
             </div>
             <div class="card-body">
               <div class="list-group list-group-flush" id="recentWorkouts">
+                <%
+                if (recentWorkouts != null && !recentWorkouts.isEmpty()) {
+                    LocalDate today = LocalDate.now();
+                    for (Workout w : recentWorkouts) {
+                        String icon = "activity";
+                        String color = "primary";
+                        
+                        switch(w.getType()) {
+                            case "cycling": icon = "bicycle"; color = "primary"; break;
+                            case "running": icon = "heart"; color = "danger"; break;
+                            case "gym": icon = "trophy"; color = "warning"; break;
+                            case "walking": icon = "person-walking"; color = "info"; break;
+                            case "swimming": icon = "water"; color = "primary"; break;
+                            case "yoga": icon = "person"; color = "success"; break;
+                        }
+                        
+                        // Calculate relative date
+                        String relativeDate = "";
+                        try {
+                            LocalDate workoutDate = LocalDate.parse(w.getDate());
+                            long daysBetween = ChronoUnit.DAYS.between(workoutDate, today);
+                            
+                            if (daysBetween == 0) {
+                                relativeDate = "Today";
+                            } else if (daysBetween == 1) {
+                                relativeDate = "Yesterday";
+                            } else if (daysBetween < 7) {
+                                relativeDate = daysBetween + " days ago";
+                            } else {
+                                relativeDate = w.getDate();
+                            }
+                        } catch (Exception e) {
+                            relativeDate = w.getDate();
+                        }
+                %>
                 <div class="list-group-item workout-item">
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
+                  <div class="d-flex justify-content-between align-items-center">
                     <div>
                       <h6 class="mb-1">
-                        <i class="bi bi-bicycle text-primary"></i> Cycling
+                        <i class="bi bi-<%= icon %> text-<%= color %>"></i> 
+                        <%= w.getType().substring(0,1).toUpperCase() + w.getType().substring(1) %>
                       </h6>
-                      <small class="text-muted"
-                        >45 minutes • 320 calories</small
-                      >
+                      <small class="text-muted">
+                        <%= w.getDuration() %> minutes • <%= w.getCalories() %> calories
+                      </small>
                     </div>
-                    <span class="badge bg-primary">Today</span>
+                    <span class="badge bg-<%= relativeDate.equals("Today") ? "primary" : "secondary" %>">
+                      <%= relativeDate %>
+                    </span>
                   </div>
                 </div>
-                <div class="list-group-item workout-item">
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
-                    <div>
-                      <h6 class="mb-1">
-                        <i class="bi bi-heart text-danger"></i> Running
-                      </h6>
-                      <small class="text-muted"
-                        >30 minutes • 280 calories</small
-                      >
-                    </div>
-                    <span class="badge bg-secondary">Yesterday</span>
-                  </div>
+                <%
+                    }
+                } else {
+                %>
+                <div class="list-group-item text-center text-muted">
+                  <p class="mb-0">No workouts yet. Start tracking your fitness journey!</p>
+                  <a href="workouts" class="btn btn-sm btn-primary mt-2">Add Your First Workout</a>
                 </div>
-                <div class="list-group-item workout-item">
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
-                    <div>
-                      <h6 class="mb-1">
-                        <i class="bi bi-trophy text-warning"></i> Gym Workout
-                      </h6>
-                      <small class="text-muted"
-                        >60 minutes • 450 calories</small
-                      >
-                    </div>
-                    <span class="badge bg-secondary">2 days ago</span>
-                  </div>
-                </div>
+                <%
+                }
+                %>
               </div>
             </div>
           </div>
@@ -235,15 +266,36 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script>
+      // Weekly Activity Chart
+      const weeklyData = {
+        <%
+        int count = 0;
+        for (Map.Entry<String, Integer> entry : weeklyCalories.entrySet()) { 
+          if (count > 0) out.print(",");
+          out.print("\"" + entry.getKey() + "\":" + entry.getValue());
+          count++;
+        }
+        %>
+      };
+      
+      const dates = Object.keys(weeklyData);
+      const calories = Object.values(weeklyData);
+      
+      // Convert dates to day names
+      const dayNames = dates.map(date => {
+        const d = new Date(date + 'T00:00:00');
+        return d.toLocaleDateString('en-US', { weekday: 'short' });
+      });
+
       const ctx1 = document.getElementById("activityChart");
       new Chart(ctx1, {
         type: "line",
         data: {
-          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          labels: dayNames,
           datasets: [
             {
               label: "Calories Burned",
-              data: [320, 450, 280, 390, 520, 380, 310],
+              data: calories,
               borderColor: "#667eea",
               backgroundColor: "rgba(102, 126, 234, 0.1)",
               tension: 0.4,
@@ -266,27 +318,65 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
         },
       });
 
-      const ctx2 = document.getElementById("pieChart");
-      new Chart(ctx2, {
-        type: "doughnut",
-        data: {
-          labels: ["Running", "Cycling", "Walking", "Gym"],
-          datasets: [
-            {
-              data: [30, 25, 20, 25],
-              backgroundColor: ["#667eea", "#28a745", "#ffc107", "#dc3545"],
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: {
-              position: "bottom",
+      // Activity Distribution Chart
+      const activityData = {
+        <%
+        if (activityCount != null && !activityCount.isEmpty()) {
+          int actCount = 0;
+          for (Map.Entry<String, Integer> entry : activityCount.entrySet()) { 
+            if (actCount > 0) out.print(",");
+            out.print("\"" + entry.getKey() + "\":" + entry.getValue());
+            actCount++;
+          }
+        }
+        %>
+      };
+      
+      if (Object.keys(activityData).length > 0) {
+        const activityLabels = Object.keys(activityData).map(key => 
+          key.charAt(0).toUpperCase() + key.slice(1)
+        );
+        const activityValues = Object.values(activityData);
+        
+        const colors = {
+          'running': '#dc3545',
+          'cycling': '#667eea',
+          'walking': '#ffc107',
+          'gym': '#fd7e14',
+          'swimming': '#0dcaf0',
+          'yoga': '#28a745'
+        };
+        
+        const backgroundColors = Object.keys(activityData).map(key => 
+          colors[key] || '#6c757d'
+        );
+
+        const ctx2 = document.getElementById("pieChart");
+        new Chart(ctx2, {
+          type: "doughnut",
+          data: {
+            labels: activityLabels,
+            datasets: [
+              {
+                data: activityValues,
+                backgroundColor: backgroundColors,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: "bottom",
+              },
             },
           },
-        },
-      });
+        });
+      } else {
+        // Show message when no data
+        document.getElementById("pieChart").parentElement.innerHTML = 
+          '<p class="text-center text-muted mt-4">No activity data yet</p>';
+      }
     </script>
   </body>
 </html>
