@@ -6,5 +6,6 @@ com\vniroshan\LoginServlet.class
 com\vniroshan\db\Schema.class
 com\vniroshan\model\User.class
 com\vniroshan\db\DB.class
+com\vniroshan\ProfileServlet.class
 com\vniroshan\model\Workout.class
 com\vniroshan\HomeServlet.class

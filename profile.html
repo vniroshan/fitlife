@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+        .goal-badge {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-heart-pulse"></i> FitLife</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row">
+            <!-- Profile Info Card -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h4 class="mb-1">John Doe</h4>
+                        <p class="text-muted mb-3">john.doe@email.com</p>
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0">Quick Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted">Member Since</span>
+                            <strong>Jan 2025</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted">Total Workouts</span>
+                            <strong>24</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted">Calories Burned</span>
+                            <strong>3,450</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Streak</span>
+                            <strong>5 days 🔥</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Settings -->
+            <div class="col-lg-8">
+                <!-- Personal Information -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Personal Information</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="text-muted small">Full Name</label>
+                                <p class="mb-0"><strong>John Doe</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small">Email</label>
+                                <p class="mb-0"><strong>john.doe@email.com</strong></p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="text-muted small">Age</label>
+                                <p class="mb-0"><strong>28 years</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small">Gender</label>
+                                <p class="mb-0"><strong>Male</strong></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="text-muted small">Height</label>
+                                <p class="mb-0"><strong>175 cm</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-muted small">Weight</label>
+                                <p class="mb-0"><strong>70 kg</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fitness Goals -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Fitness Goals</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editGoalsModal">
+                            <i class="bi bi-bullseye"></i> Edit Goals
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="goal-badge text-primary">🏃</div>
+                                <h6 class="mt-2">Weekly Workouts</h6>
+                                <div class="progress mb-2" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" style="width: 71%"></div>
+                                </div>
+                                <small class="text-muted">5 of 7 completed</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="goal-badge text-success">🔥</div>
+                                <h6 class="mt-2">Weekly Calories</h6>
+                                <div class="progress mb-2" style="height: 8px;">
+                                    <div class="progress-bar bg-success" style="width: 86%"></div>
+                                </div>
+                                <small class="text-muted">2,580 of 3,000 cal</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="goal-badge text-warning">⏱️</div>
+                                <h6 class="mt-2">Weekly Duration</h6>
+                                <div class="progress mb-2" style="height: 8px;">
+                                    <div class="progress-bar bg-warning" style="width: 62%"></div>
+                                </div>
+                                <small class="text-muted">310 of 500 mins</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="card shadow">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Account Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h6 class="mb-1">Change Password</h6>
+                                <small class="text-muted">Update your account password</small>
+                            </div>
+                            <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                Change
+                            </button>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 text-danger">Delete Account</h6>
+                                <small class="text-muted">Permanently delete your account</small>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm" id="deleteAccount">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" value="John Doe" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" value="john.doe@email.com" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Age *</label>
+                                <input type="number" class="form-control" value="28" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Gender *</label>
+                                <select class="form-select" required>
+                                    <option value="male" selected>Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Height (cm) *</label>
+                                <input type="number" class="form-control" value="175" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Weight (kg) *</label>
+                                <input type="number" class="form-control" value="70" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="editProfileForm" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Goals Modal -->
+    <div class="modal fade" id="editGoalsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Set Fitness Goals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editGoalsForm">
+                        <div class="mb-3">
+                            <label class="form-label">Weekly Workout Target *</label>
+                            <input type="number" class="form-control" value="7" placeholder="Number of workouts per week" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Weekly Calorie Goal *</label>
+                            <input type="number" class="form-control" value="3000" placeholder="Total calories to burn" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Weekly Duration Target (minutes) *</label>
+                            <input type="number" class="form-control" value="500" placeholder="Total workout time" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="editGoalsForm" class="btn btn-primary">Update Goals</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label class="form-label">Current Password *</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">New Password *</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirm New Password *</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="changePasswordForm" class="btn btn-primary">Change Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Photo Modal -->
+    <div class="modal fade" id="changePhotoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Profile Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changePhotoForm">
+                        <div class="mb-3">
+                            <label class="form-label">Upload New Photo</label>
+                            <input type="file" class="form-control" accept="image/*">
+                        </div>
+                        <div class="text-center">
+                            <img src="https://via.placeholder.com/200" class="img-thumbnail" alt="Preview">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="changePhotoForm" class="btn btn-primary">Upload Photo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form submissions
+        document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile updated successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();
+        });
+
+        document.getElementById('editGoalsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Goals updated successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('editGoalsModal')).hide();
+        });
+
+        document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Password changed successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+            this.reset();
+        });
+
+        document.getElementById('changePhotoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Photo uploaded successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('changePhotoModal')).hide();
+        });
+
+        // Delete account
+        document.getElementById('deleteAccount').addEventListener('click', function() {
+            if(confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                alert('Account deletion initiated. You will be logged out.');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

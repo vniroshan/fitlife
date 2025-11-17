@@ -43,13 +43,20 @@
           <div class="card shadow">
             <div class="card-body">
               <h2 class="card-title mb-4 text-center">Login</h2>
+              <%
+                String registered = request.getParameter("registered");
+                if ("true".equals(registered)) {
+              %>
+              <div class="alert alert-success">Registration successful! Please login with your email.</div>
+              <% } %>
               <form action="login" method="post">
                 <div class="mb-3">
-                  <label>Username</label>
+                  <label>Email</label>
                   <input
-                    type="text"
-                    name="username"
+                    type="email"
+                    name="email"
                     class="form-control"
+                    placeholder="your@email.com"
                     required
                   />
                 </div>

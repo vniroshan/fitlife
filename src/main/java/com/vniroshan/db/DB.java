@@ -12,7 +12,7 @@ public class DB {
             dbDir.mkdirs();
         }
         
-        String path = new File(dbDir, "fitlife.db").getAbsolutePath();
+        String path = new File(dbDir, "fitlife1.db").getAbsolutePath();
         String url = "jdbc:sqlite:" + path;
         Class.forName("org.sqlite.JDBC");
         return DriverManager.getConnection(url);

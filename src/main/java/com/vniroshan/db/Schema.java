@@ -8,8 +8,17 @@ public class Schema {
             st.executeUpdate(
                     "CREATE TABLE IF NOT EXISTS users (" +
                             "  id    INTEGER PRIMARY KEY AUTOINCREMENT," +
-                            "  username  TEXT NOT NULL," +
-                            "  password  TEXT NOT NULL" +
+                            "  name  TEXT NOT NULL," +
+                            "  email TEXT NOT NULL UNIQUE," +
+                            "  password  TEXT NOT NULL," +
+                            "  age INTEGER," +
+                            "  gender TEXT," +
+                            "  height REAL," +
+                            "  weight REAL," +
+                            "  goal_workouts INTEGER DEFAULT 7," +
+                            "  goal_calories INTEGER DEFAULT 3000," +
+                            "  goal_duration INTEGER DEFAULT 500," +
+                            "  created_at TEXT DEFAULT CURRENT_TIMESTAMP" +
                             ")");
             st.executeUpdate(
                     "CREATE TABLE IF NOT EXISTS workouts (" +

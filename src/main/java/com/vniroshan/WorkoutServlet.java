@@ -84,42 +84,145 @@ public class WorkoutServlet extends HttpServlet {
         try (Connection conn = com.vniroshan.db.DB.get()) {
             if ("add".equals(action)) {
                 String type = request.getParameter("type");
-                int duration = Integer.parseInt(request.getParameter("duration"));
-                int calories = Integer.parseInt(request.getParameter("calories"));
+                String durationStr = request.getParameter("duration");
+                String caloriesStr = request.getParameter("calories");
                 String date = request.getParameter("date");
                 String notes = request.getParameter("notes");
+                
+                if (type == null || type.trim().isEmpty()) {
+                    throw new ServletException("Activity type is required");
+                }
+                
+                int duration;
+                try {
+                    duration = Integer.parseInt(durationStr);
+                    if (duration <= 0 || duration > 1440) {
+                        throw new ServletException("Duration must be between 1 and 1440 minutes");
+                    }
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid duration format");
+                }
+                
+                int calories;
+                try {
+                    calories = Integer.parseInt(caloriesStr);
+                    if (calories < 0 || calories > 10000) {
+                        throw new ServletException("Calories must be between 0 and 10000");
+                    }
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid calories format");
+                }
+                
+                if (date == null || date.trim().isEmpty()) {
+                    throw new ServletException("Date is required");
+                }
+                
+                try {
+                    java.time.LocalDate workoutDate = java.time.LocalDate.parse(date);
+                    java.time.LocalDate today = java.time.LocalDate.now();
+                    if (workoutDate.isAfter(today)) {
+                        throw new ServletException("Date cannot be in the future");
+                    }
+                    if (workoutDate.isBefore(today.minusYears(1))) {
+                        throw new ServletException("Date cannot be more than 1 year in the past");
+                    }
+                } catch (java.time.format.DateTimeParseException e) {
+                    throw new ServletException("Invalid date format");
+                }
+                
                 PreparedStatement ps = conn.prepareStatement(
                         "INSERT INTO workouts (user_id, type, duration, calories, date, notes) VALUES (?, ?, ?, ?, ?, ?)");
                 ps.setInt(1, user.getId());
-                ps.setString(2, type);
+                ps.setString(2, type.trim());
                 ps.setInt(3, duration);
                 ps.setInt(4, calories);
                 ps.setString(5, date);
-                ps.setString(6, notes);
+                ps.setString(6, notes != null ? notes.trim() : null);
                 ps.executeUpdate();
             } else if ("edit".equals(action)) {
-                int id = Integer.parseInt(request.getParameter("id"));
+                String idStr = request.getParameter("id");
                 String type = request.getParameter("type");
-                int duration = Integer.parseInt(request.getParameter("duration"));
-                int calories = Integer.parseInt(request.getParameter("calories"));
+                String durationStr = request.getParameter("duration");
+                String caloriesStr = request.getParameter("calories");
                 String date = request.getParameter("date");
                 String notes = request.getParameter("notes");
+                
+                int id;
+                try {
+                    id = Integer.parseInt(idStr);
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid workout ID");
+                }
+                
+                if (type == null || type.trim().isEmpty()) {
+                    throw new ServletException("Activity type is required");
+                }
+                
+                int duration;
+                try {
+                    duration = Integer.parseInt(durationStr);
+                    if (duration <= 0 || duration > 1440) {
+                        throw new ServletException("Duration must be between 1 and 1440 minutes");
+                    }
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid duration format");
+                }
+                
+                int calories;
+                try {
+                    calories = Integer.parseInt(caloriesStr);
+                    if (calories < 0 || calories > 10000) {
+                        throw new ServletException("Calories must be between 0 and 10000");
+                    }
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid calories format");
+                }
+                
+                if (date == null || date.trim().isEmpty()) {
+                    throw new ServletException("Date is required");
+                }
+                
+                try {
+                    java.time.LocalDate workoutDate = java.time.LocalDate.parse(date);
+                    java.time.LocalDate today = java.time.LocalDate.now();
+                    if (workoutDate.isAfter(today)) {
+                        throw new ServletException("Date cannot be in the future");
+                    }
+                    if (workoutDate.isBefore(today.minusYears(1))) {
+                        throw new ServletException("Date cannot be more than 1 year in the past");
+                    }
+                } catch (java.time.format.DateTimeParseException e) {
+                    throw new ServletException("Invalid date format");
+                }
+                
                 PreparedStatement ps = conn.prepareStatement(
                         "UPDATE workouts SET type=?, duration=?, calories=?, date=?, notes=? WHERE id=? AND user_id=?");
-                ps.setString(1, type);
+                ps.setString(1, type.trim());
                 ps.setInt(2, duration);
                 ps.setInt(3, calories);
                 ps.setString(4, date);
-                ps.setString(5, notes);
+                ps.setString(5, notes != null ? notes.trim() : null);
                 ps.setInt(6, id);
                 ps.setInt(7, user.getId());
                 ps.executeUpdate();
             } else if ("delete".equals(action)) {
-                int id = Integer.parseInt(request.getParameter("id"));
+                String idStr = request.getParameter("id");
+                
+                int id;
+                try {
+                    id = Integer.parseInt(idStr);
+                } catch (NumberFormatException e) {
+                    throw new ServletException("Invalid workout ID");
+                }
+                
                 PreparedStatement ps = conn.prepareStatement("DELETE FROM workouts WHERE id=? AND user_id=?");
                 ps.setInt(1, id);
                 ps.setInt(2, user.getId());
-                ps.executeUpdate();
+                int rowsAffected = ps.executeUpdate();
+                
+                if (rowsAffected == 0) {
+                    throw new ServletException("Workout not found or unauthorized");
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();

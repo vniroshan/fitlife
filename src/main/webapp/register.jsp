@@ -51,27 +51,83 @@
               <h2 class="card-title mb-4 text-center">Register</h2>
               <form action="register" method="post">
                 <div class="mb-3">
-                  <label>Username</label>
+                  <label>Full Name *</label>
                   <input
                     type="text"
-                    name="username"
+                    name="name"
                     class="form-control"
+                    placeholder="John Doe"
                     required
                   />
                 </div>
                 <div class="mb-3">
-                  <label>Password</label>
+                  <label>Email *</label>
+                  <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label>Password *</label>
                   <input
                     type="password"
                     name="password"
                     class="form-control"
+                    minlength="6"
                     required
                   />
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label>Age</label>
+                    <input
+                      type="number"
+                      name="age"
+                      class="form-control"
+                      placeholder="25"
+                      min="1"
+                      max="120"
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label>Gender</label>
+                    <select name="gender" class="form-select">
+                      <option value="">Select</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label>Height (cm)</label>
+                    <input
+                      type="number"
+                      name="height"
+                      class="form-control"
+                      placeholder="170"
+                      step="0.1"
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label>Weight (kg)</label>
+                    <input
+                      type="number"
+                      name="weight"
+                      class="form-control"
+                      placeholder="70"
+                      step="0.1"
+                    />
+                  </div>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">
                   Register
                 </button>
-                <a href="login.jsp" class="btn btn-link w-100">Login</a>
+                <a href="login.jsp" class="btn btn-link w-100">Already have an account? Login</a>
               </form>
             </div>
           </div>
