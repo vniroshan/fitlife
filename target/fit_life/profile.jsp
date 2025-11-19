@@ -55,7 +55,6 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="home">
@@ -74,6 +73,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="workouts">
                             <i class="bi bi-activity"></i> Workouts
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="predict-activity">
+                            <i class="bi bi-lightbulb"></i> AI Prediction
                         </a>
                     </li>
                     <li class="nav-item">

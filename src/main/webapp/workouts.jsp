@@ -54,6 +54,11 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               </a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="predict-activity">
+                <i class="bi bi-lightbulb"></i> AI Prediction
+              </a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="profile">
                 <i class="bi bi-person-circle"></i> <%= user.getName() %>
               </a>
