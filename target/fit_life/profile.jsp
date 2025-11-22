@@ -127,7 +127,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="text-muted">This Week</span>
-                            <strong><%= weekWorkouts %> workouts 🔥</strong>
+                            <strong><%= weekWorkouts %> workouts <i class="bi bi-fire text-danger"></i></strong>
                         </div>
                     </div>
                 </div>
@@ -188,7 +188,7 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-4 text-center mb-3">
-                                <div class="goal-badge text-primary">🏃</div>
+                                <div class="goal-badge text-primary"><i class="bi bi-activity"></i></div>
                                 <h6 class="mt-2">Weekly Workouts</h6>
                                 <div class="progress mb-2" style="height: 8px;">
                                     <div class="progress-bar bg-primary" style="width: <%= Math.min(workoutProgress, 100) %>%"></div>
@@ -196,7 +196,7 @@
                                 <small class="text-muted"><%= weekWorkouts %> of <%= goalWorkouts %> completed</small>
                             </div>
                             <div class="col-md-4 text-center mb-3">
-                                <div class="goal-badge text-success">🔥</div>
+                                <div class="goal-badge text-success"><i class="bi bi-fire"></i></div>
                                 <h6 class="mt-2">Weekly Calories</h6>
                                 <div class="progress mb-2" style="height: 8px;">
                                     <div class="progress-bar bg-success" style="width: <%= Math.min(calorieProgress, 100) %>%"></div>
@@ -204,7 +204,7 @@
                                 <small class="text-muted"><%= String.format("%,d", weekCalories) %> of <%= String.format("%,d", goalCalories) %> cal</small>
                             </div>
                             <div class="col-md-4 text-center mb-3">
-                                <div class="goal-badge text-warning">⏱️</div>
+                                <div class="goal-badge text-warning"><i class="bi bi-clock"></i></div>
                                 <h6 class="mt-2">Weekly Duration</h6>
                                 <div class="progress mb-2" style="height: 8px;">
                                     <div class="progress-bar bg-warning" style="width: <%= Math.min(durationProgress, 100) %>%"></div>
