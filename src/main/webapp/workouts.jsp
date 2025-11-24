@@ -135,6 +135,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
                       name="dateFrom" 
                       id="filterDateFrom"
                       value="<%= request.getAttribute("filterDateFrom") != null ? request.getAttribute("filterDateFrom") : "" %>"
+                      max="<%= java.time.LocalDate.now() %>"
                     />
                   </div>
                   <div class="col-md-2">
@@ -279,7 +280,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
               </div>
               <div class="mb-3">
                 <label class="form-label">Date *</label>
-                <input type="date" name="date" class="form-control" required />
+                <input type="date" name="date" class="form-control" required max="<%= java.time.LocalDate.now() %>" />
               </div>
               <div class="mb-3">
                 <label class="form-label">Notes (Optional)</label>
@@ -356,6 +357,7 @@ pageEncoding="UTF-8"%> <% User user = (User) session.getAttribute("user"); if
                   id="editWorkoutDate"
                   class="form-control"
                   required
+                  max="<%= java.time.LocalDate.now() %>"
                 />
               </div>
               <div class="mb-3">
